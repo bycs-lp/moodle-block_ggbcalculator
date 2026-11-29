@@ -1,0 +1,10 @@
+import{useEffect as m,useId as y,useRef as c,useState as E}from"react";import{jsx as f}from"react/jsx-runtime";var n=window,b=500,w="block_ggbcalculator/calculator:load",l=null,_=e=>n.GGBApplet?Promise.resolve(n.GGBApplet):(l||(l=new Promise((i,t)=>{let r=document.createElement("script");r.src=e,r.onload=()=>{n.GGBApplet?i(n.GGBApplet):(l=null,t(new Error(`${e} did not define GGBApplet`)))},r.onerror=()=>{l=null,t(new Error(`Could not load ${e}`))},document.head.appendChild(r)})),l);function P({deployUrl:e,language:i,drawerWidth:t,label:r,loadError:h}){let s=`block_ggbcalculator_${y().replace(/[^\w-]/g,"")}`,u=c(null),p=c(null),g=c(!1),d=c(null),[v,A]=E(!1);return m(()=>{t>0&&document.documentElement.style.setProperty("--block-ggbcalculator-drawer-width",`${t}px`)},[t]),m(()=>{n.M.util.js_pending(w),_(e).then(o=>{g.current||!p.current||(g.current=!0,new o({appName:"suite",featureSet:"bayern_gr",vendor:"bycs",language:i,width:p.current.clientWidth,height:b,showToolBar:!0,showAlgebraInput:!0,showMenuBar:!1,showZoomButtons:!0,showFullscreenButton:!0,enableFileFeatures:!1,disableJavaScript:!0,appletOnLoad:a=>{d.current=a}},!0).inject(s))}).catch(()=>A(!0)).finally(()=>n.M.util.js_complete(w))},[e,i,s]),m(()=>{if(!u.current)return;let o=0,a=new ResizeObserver(([B])=>{cancelAnimationFrame(o),o=requestAnimationFrame(()=>{let G=Math.floor(B.contentRect.width);d.current&&G>0&&d.current.setSize(G,b)})});return a.observe(u.current),()=>{cancelAnimationFrame(o),a.disconnect()}},[]),v?f("div",{className:"alert alert-danger mb-0",role:"alert",children:h}):f("div",{className:"block_ggbcalculator_applet w-100 overflow-hidden",ref:u,role:"region","aria-label":r,children:f("div",{id:s,ref:p})})}export{P as default};
+/**
+ * GeoGebra graphing calculator with the Bavarian exam feature set (bayern_gr).
+ *
+ * @module     block_ggbcalculator/calculator
+ * @copyright  2026, ISB Bayern
+ * @author     Dr. Peter Mayer
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+//# sourceMappingURL=calculator.js.map
