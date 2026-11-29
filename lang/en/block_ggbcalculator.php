@@ -27,6 +27,8 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['deployggb'] = 'URL of deployggb.js';
 $string['deployggb_desc'] = 'URL of the GeoGebra deployment script (deployggb.js) used to load the graphing calculator.';
+$string['drawerwidth'] = 'Width of the block drawer (px)';
+$string['drawerwidth_desc'] = 'Width of the block drawer on pages showing the graphing calculator block in the drawer. 0 keeps the width of the theme.';
 $string['ggbcalculator:addinstance'] = 'Add a new GeoGebra graphing calculator block';
 $string['ggbcalculator:myaddinstance'] = 'Add a new GeoGebra graphing calculator block to the Dashboard';
 $string['loaderror'] = 'The GeoGebra graphing calculator could not be loaded.';

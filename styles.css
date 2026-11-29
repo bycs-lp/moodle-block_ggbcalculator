@@ -1,0 +1,34 @@
+/*
+ * Widen the block drawer when it contains the GeoGebra graphing calculator block.
+ * Overrides the places where theme_boost uses $drawer-right-width (315px), see
+ * theme/boost/scss/moodle/drawer.scss, layout.scss and sticky-footer.scss.
+ */
+body:has(.drawer-right .block_ggbcalculator-customdrawer) {
+    --block-ggbcalculator-drawer-current: min(var(--block-ggbcalculator-drawer-width, 500px), 100vw);
+}
+
+body:has(.drawer-right .block_ggbcalculator-customdrawer) .drawer.drawer-right {
+    width: var(--block-ggbcalculator-drawer-current);
+    max-width: var(--block-ggbcalculator-drawer-current);
+    right: calc(-1 * var(--block-ggbcalculator-drawer-current) - 10px);
+}
+
+body:has(.drawer-right .block_ggbcalculator-customdrawer) .drawer.drawer-right.show {
+    right: 0;
+}
+
+@media (min-width: 992px) {
+    body:has(.drawer-right .block_ggbcalculator-customdrawer) #page.drawers.show-drawer-right {
+        margin-right: var(--block-ggbcalculator-drawer-current);
+    }
+
+    body:has(.drawer-right .block_ggbcalculator-customdrawer).jsenabled #page.drawers.show-drawer-right .popover-process-monitor,
+    body:has(.drawer-right .block_ggbcalculator-customdrawer).jsenabled #page.drawers.show-drawer-right .btn-footer-popover,
+    body:has(.drawer-right .block_ggbcalculator-customdrawer).jsenabled #page.drawers.show-drawer-right .btn-footer-communication {
+        right: calc(var(--block-ggbcalculator-drawer-current) + 2rem);
+    }
+
+    body:has(.drawer-right .block_ggbcalculator-customdrawer) .show-drawer-right .sticky-footer-content-wrapper {
+        margin-right: var(--block-ggbcalculator-drawer-current);
+    }
+}

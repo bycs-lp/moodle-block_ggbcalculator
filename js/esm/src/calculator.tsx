@@ -25,8 +25,10 @@
 import {useEffect, useId, useRef, useState} from 'react';
 
 // The core ESLint config (no-unused-vars without the TypeScript variant) flags parameter names in type signatures.
-// eslint-disable-next-line no-unused-vars
+/* eslint-disable no-unused-vars */
+type GGBApi = {setSize: (width: number, height: number) => void};
 type GGBAppletConstructor = new (parameters: Record<string, unknown>, html5NoWebSimple: boolean) => {inject: (id: string) => void};
+/* eslint-enable no-unused-vars */
 
 const ggbWindow = window as unknown as {GGBApplet?: GGBAppletConstructor};
 
@@ -67,8 +69,10 @@ const loadDeployScript = (url: string): Promise<void> => {
 
 export default function Calculator({deployUrl, language, loadError}: Props) {
     const containerId = `block_ggbcalculator_${useId().replace(/:/g, '')}`;
+    const wrapper = useRef<HTMLDivElement>(null);
     const container = useRef<HTMLDivElement>(null);
     const injected = useRef(false);
+    const api = useRef<GGBApi | null>(null);
     const [failed, setFailed] = useState(false);
 
     useEffect(() => {
@@ -92,14 +96,43 @@ export default function Calculator({deployUrl, language, loadError}: Props) {
                 showFullscreenButton: true,
                 enableFileFeatures: false,
                 disableJavaScript: true,
-                scaleContainerClass: 'block_ggbcalculator_applet',
+                appletOnLoad: (loadedapi: GGBApi) => {
+                    api.current = loadedapi;
+                },
             }, true).inject(containerId);
             return;
         }).catch(() => setFailed(true));
     }, [deployUrl, language, containerId]);
 
+    // Resize the applet with the block (e.g. when the drawer width changes) instead of only scaling it.
+    useEffect(() => {
+        if (!wrapper.current) {
+            return undefined;
+        }
+        let frame = 0;
+        const observer = new ResizeObserver(([entry]) => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                const width = Math.floor(entry.contentRect.width);
+                // The width is 0 while the block is not rendered, e.g. in a closed drawer on small screens.
+                if (api.current && width > 0) {
+                    api.current.setSize(width, APPLET_HEIGHT);
+                }
+            });
+        });
+        observer.observe(wrapper.current);
+        return () => {
+            cancelAnimationFrame(frame);
+            observer.disconnect();
+        };
+    }, []);
+
     if (failed) {
         return <div className="alert alert-danger mb-0" role="alert">{loadError}</div>;
     }
-    return <div className="block_ggbcalculator_applet w-100"><div id={containerId} ref={container} /></div>;
+    return (
+        <div className="block_ggbcalculator_applet w-100 overflow-hidden" ref={wrapper}>
+            <div id={containerId} ref={container} />
+        </div>
+    );
 }

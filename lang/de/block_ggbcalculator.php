@@ -27,6 +27,8 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['deployggb'] = 'URL von deployggb.js';
 $string['deployggb_desc'] = 'URL des GeoGebra-Skripts (deployggb.js), mit dem der Grafikrechner geladen wird.';
+$string['drawerwidth'] = 'Breite der Blockleiste (px)';
+$string['drawerwidth_desc'] = 'Breite der Blockleiste auf Seiten, auf denen der Block GeoGebra-Grafikrechner in der Blockleiste angezeigt wird. 0 behält die Breite des Designs bei.';
 $string['ggbcalculator:addinstance'] = 'Neuen Block GeoGebra-Grafikrechner hinzufügen';
 $string['ggbcalculator:myaddinstance'] = 'Neuen Block GeoGebra-Grafikrechner zum Dashboard hinzufügen';
 $string['loaderror'] = 'Der GeoGebra-Grafikrechner konnte nicht geladen werden.';

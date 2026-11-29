@@ -12,6 +12,13 @@ Site administration > Plugins > Blocks > GeoGebra graphing calculator:
 
 - **URL of deployggb.js** (`block_ggbcalculator/deployggb`), default
   `https://www.geogebra.org/apps/deployggb.js`.
+- **Width of the block drawer (px)** (`block_ggbcalculator/drawerwidth`), default `500`.
+  On pages where the block is placed in the block drawer, the drawer gets this width
+  (limited to the viewport width); `0` keeps the width of the theme. The calculator resizes
+  with the block.
+
+  The override is done in `styles.css` and replaces the places where theme_boost uses
+  `$drawer-right-width` (315px). Check these selectors when theme_boost changes its drawer layout.
 
 ## Privacy
 

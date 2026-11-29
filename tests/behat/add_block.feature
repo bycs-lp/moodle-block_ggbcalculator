@@ -21,3 +21,4 @@ Feature: Add the GeoGebra graphing calculator block
     When I add the "GeoGebra graphing calculator" block
     Then "GeoGebra graphing calculator" "block" should exist
     And ".block_ggbcalculator_calculator" "css_element" should exist in the "GeoGebra graphing calculator" "block"
+    And ".drawer-right .block_ggbcalculator-customdrawer" "css_element" should exist

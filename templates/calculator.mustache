@@ -22,13 +22,19 @@
     Context variables required for this template:
     * deployurl - URL of the GeoGebra deployggb.js script
     * language - Current Moodle language code
+    * drawerwidth - Width of the block drawer in px, 0 keeps the theme default
 
     Example context (json):
     {
         "deployurl": "https://www.geogebra.org/apps/deployggb.js",
-        "language": "de"
+        "language": "de",
+        "drawerwidth": 500
     }
 }}
+<div class="block_ggbcalculator_calculator{{#drawerwidth}} block_ggbcalculator-customdrawer{{/drawerwidth}}">
+{{#drawerwidth}}
+    <style>:root { --block-ggbcalculator-drawer-width: {{drawerwidth}}px; }</style>
+{{/drawerwidth}}
 {{#react}}
 {
     "component": "@moodle/lms/block_ggbcalculator/calculator",
@@ -37,7 +43,7 @@
         "language": {{#quote}}{{language}}{{/quote}},
         "loadError": {{#quote}}{{#str}}loaderror, block_ggbcalculator{{/str}}{{/quote}}
     },
-    "class": "block_ggbcalculator_calculator"
+    "class": "block_ggbcalculator_mount"
 }
 <div class="d-flex justify-content-center p-3">
     <div class="spinner-border" role="status">
@@ -45,3 +51,4 @@
     </div>
 </div>
 {{/react}}
+</div>

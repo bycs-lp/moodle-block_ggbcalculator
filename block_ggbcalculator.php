@@ -41,6 +41,7 @@ class block_ggbcalculator extends block_base {
         $this->content->text = $this->page->get_renderer('core')->render_from_template('block_ggbcalculator/calculator', [
             'deployurl' => get_config('block_ggbcalculator', 'deployggb'),
             'language' => current_language(),
+            'drawerwidth' => (int) get_config('block_ggbcalculator', 'drawerwidth'),
         ]);
         return $this->content;
     }
