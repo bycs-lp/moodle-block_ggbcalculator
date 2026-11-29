@@ -1,0 +1,34 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * German language strings for block_ggbcalculator.
+ *
+ * @package    block_ggbcalculator
+ * @copyright  2026, ISB Bayern
+ * @author     Dr. Peter Mayer
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+$string['deployggb'] = 'URL von deployggb.js';
+$string['deployggb_desc'] = 'URL des GeoGebra-Skripts (deployggb.js), mit dem der Grafikrechner geladen wird.';
+$string['ggbcalculator:addinstance'] = 'Neuen Block GeoGebra-Grafikrechner hinzufügen';
+$string['ggbcalculator:myaddinstance'] = 'Neuen Block GeoGebra-Grafikrechner zum Dashboard hinzufügen';
+$string['loaderror'] = 'Der GeoGebra-Grafikrechner konnte nicht geladen werden.';
+$string['pluginname'] = 'GeoGebra-Grafikrechner';
+$string['privacy:metadata'] = 'Der Block GeoGebra-Grafikrechner speichert keine personenbezogenen Daten.';
