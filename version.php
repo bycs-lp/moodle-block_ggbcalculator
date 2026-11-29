@@ -26,8 +26,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_ggbcalculator';
-$plugin->version = 2026112900;
+$plugin->version = 2026112901;
 $plugin->requires = 2026042000;
-$plugin->supported = [502, 502];
+$plugin->supported = [502, 503];
 $plugin->maturity = MATURITY_BETA;
 $plugin->release = '0.1.0';

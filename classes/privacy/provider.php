@@ -16,17 +16,58 @@
 
 namespace block_ggbcalculator\privacy;
 
+use core_privacy\local\metadata\collection;
+use core_privacy\local\request\approved_contextlist;
+use core_privacy\local\request\approved_userlist;
+use core_privacy\local\request\contextlist;
+use core_privacy\local\request\userlist;
+
 /**
  * Privacy provider for block_ggbcalculator.
+ *
+ * The plugin stores no personal data, but the browser of the user loads the calculator from GeoGebra.
  *
  * @package    block_ggbcalculator
  * @copyright  2026, ISB Bayern
  * @author     Dr. Peter Mayer
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements \core_privacy\local\metadata\null_provider {
+class provider implements
+    \core_privacy\local\metadata\provider,
+    \core_privacy\local\request\core_userlist_provider,
+    \core_privacy\local\request\plugin\provider {
     #[\Override]
-    public static function get_reason(): string {
-        return 'privacy:metadata';
+    public static function get_metadata(collection $collection): collection {
+        $collection->add_external_location_link(
+            'geogebra',
+            ['language' => 'privacy:metadata:geogebra:language'],
+            'privacy:metadata:geogebra'
+        );
+        return $collection;
+    }
+
+    #[\Override]
+    public static function get_contexts_for_userid(int $userid): contextlist {
+        return new contextlist();
+    }
+
+    #[\Override]
+    public static function get_users_in_context(userlist $userlist): void {
+    }
+
+    #[\Override]
+    public static function export_user_data(approved_contextlist $contextlist): void {
+    }
+
+    #[\Override]
+    public static function delete_data_for_all_users_in_context(\context $context): void {
+    }
+
+    #[\Override]
+    public static function delete_data_for_users(approved_userlist $userlist): void {
+    }
+
+    #[\Override]
+    public static function delete_data_for_user(approved_contextlist $contextlist): void {
     }
 }

@@ -26,11 +26,12 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['deployggb'] = 'URL of deployggb.js';
-$string['deployggb_desc'] = 'URL of the GeoGebra deployment script (deployggb.js) used to load the graphing calculator.';
+$string['deployggb_desc'] = 'HTTPS URL of the GeoGebra deployment script (deployggb.js) used to load the graphing calculator.';
 $string['drawerwidth'] = 'Width of the block drawer (px)';
-$string['drawerwidth_desc'] = 'Width of the block drawer on pages showing the graphing calculator block in the drawer. 0 keeps the width of the theme.';
+$string['drawerwidth_desc'] = 'Width of the block drawer on pages showing the graphing calculator block in the drawer, as a whole number of pixels. 0 keeps the width of the theme.';
 $string['ggbcalculator:addinstance'] = 'Add a new GeoGebra graphing calculator block';
 $string['ggbcalculator:myaddinstance'] = 'Add a new GeoGebra graphing calculator block to the Dashboard';
 $string['loaderror'] = 'The GeoGebra graphing calculator could not be loaded.';
 $string['pluginname'] = 'GeoGebra graphing calculator';
-$string['privacy:metadata'] = 'The GeoGebra graphing calculator block does not store any personal data.';
+$string['privacy:metadata:geogebra'] = 'The block does not store any personal data. To show the graphing calculator, the browser of the user loads it from the GeoGebra servers, which receive the IP address of the user.';
+$string['privacy:metadata:geogebra:language'] = 'The language of the user, so that the calculator is shown in this language.';

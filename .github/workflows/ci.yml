@@ -3,3 +3,6 @@ on: [push, pull_request]
 jobs:
   ci:
     uses: bycs-lp/moodle-ci-workflows/.github/workflows/moodle-plugin-ci.yml@main
+    with:
+      # Supported are exactly the branches of $plugin->supported (5.2 and 5.3), not the development branch.
+      exclude-moodle-branches: '["main"]'

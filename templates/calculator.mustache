@@ -32,15 +32,14 @@
     }
 }}
 <div class="block_ggbcalculator_calculator{{#drawerwidth}} block_ggbcalculator-customdrawer{{/drawerwidth}}">
-{{#drawerwidth}}
-    <style>:root { --block-ggbcalculator-drawer-width: {{drawerwidth}}px; }</style>
-{{/drawerwidth}}
 {{#react}}
 {
     "component": "@moodle/lms/block_ggbcalculator/calculator",
     "props": {
         "deployUrl": {{#quote}}{{deployurl}}{{/quote}},
         "language": {{#quote}}{{language}}{{/quote}},
+        "drawerWidth": {{drawerwidth}},
+        "label": {{#quote}}{{#str}}pluginname, block_ggbcalculator{{/str}}{{/quote}},
         "loadError": {{#quote}}{{#str}}loaderror, block_ggbcalculator{{/str}}{{/quote}}
     },
     "class": "block_ggbcalculator_mount"

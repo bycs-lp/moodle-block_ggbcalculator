@@ -26,11 +26,12 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['deployggb'] = 'URL von deployggb.js';
-$string['deployggb_desc'] = 'URL des GeoGebra-Skripts (deployggb.js), mit dem der Grafikrechner geladen wird.';
+$string['deployggb_desc'] = 'HTTPS-URL des GeoGebra-Skripts (deployggb.js), mit dem der Grafikrechner geladen wird.';
 $string['drawerwidth'] = 'Breite der Blockleiste (px)';
-$string['drawerwidth_desc'] = 'Breite der Blockleiste auf Seiten, auf denen der Block GeoGebra-Grafikrechner in der Blockleiste angezeigt wird. 0 behält die Breite des Designs bei.';
+$string['drawerwidth_desc'] = 'Breite der Blockleiste auf Seiten, auf denen der Block GeoGebra-Grafikrechner in der Blockleiste angezeigt wird, als ganze Zahl in Pixeln. 0 behält die Breite des Designs bei.';
 $string['ggbcalculator:addinstance'] = 'Neuen Block GeoGebra-Grafikrechner hinzufügen';
 $string['ggbcalculator:myaddinstance'] = 'Neuen Block GeoGebra-Grafikrechner zum Dashboard hinzufügen';
 $string['loaderror'] = 'Der GeoGebra-Grafikrechner konnte nicht geladen werden.';
 $string['pluginname'] = 'GeoGebra-Grafikrechner';
-$string['privacy:metadata'] = 'Der Block GeoGebra-Grafikrechner speichert keine personenbezogenen Daten.';
+$string['privacy:metadata:geogebra'] = 'Der Block speichert keine personenbezogenen Daten. Um den Grafikrechner anzuzeigen, lädt der Browser der Nutzerin bzw. des Nutzers ihn von den GeoGebra-Servern; diese erhalten dabei die IP-Adresse.';
+$string['privacy:metadata:geogebra:language'] = 'Die Sprache der Nutzerin bzw. des Nutzers, damit der Rechner in dieser Sprache angezeigt wird.';

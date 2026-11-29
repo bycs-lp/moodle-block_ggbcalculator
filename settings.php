@@ -31,13 +31,13 @@ if ($ADMIN->fulltree) {
         new lang_string('deployggb', 'block_ggbcalculator'),
         new lang_string('deployggb_desc', 'block_ggbcalculator'),
         'https://www.geogebra.org/apps/deployggb.js',
-        PARAM_URL
+        '/^https:\/\/\S+$/'
     ));
     $settings->add(new admin_setting_configtext(
         'block_ggbcalculator/drawerwidth',
         new lang_string('drawerwidth', 'block_ggbcalculator'),
         new lang_string('drawerwidth_desc', 'block_ggbcalculator'),
-        500,
-        PARAM_INT
+        '500',
+        '/^\d+$/'
     ));
 }
